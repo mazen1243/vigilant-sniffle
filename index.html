@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8" />
+    <title>Redirecting...</title>
+    <script>
+        function redirectUser() {
+            var userAgent = navigator.userAgent || navigator.vendor || window.opera;
+
+            // روابطك 👇
+            var googlePlay = "https://play.google.com/store/apps/details?id=com.qawadis.pizzaescape";
+            var appStore = "https://apps.apple.com/us/app/pizza-boy-escape/id6748838277";
+            var appGallery = "https://appgallery.cloud.huawei.com/ag/n/app/C115620125?locale=ar_SA&source=appshare&subsource=C115620125&shareTo=com.android.bluetooth&shareFrom=appmarket&shareIds=be83ae797d1e4483811d15a2bf490d52_com.android.bluetooth&callType=SHARE";
+
+            // Android
+            if (/android/i.test(userAgent)) {
+
+                // أجهزة هواوي بدون خدمات جوجل
+                if (userAgent.includes("Huawei") || userAgent.includes("HONOR")) {
+                    window.location.href = appGallery;
+                } else {
+                    window.location.href = googlePlay;
+                }
+            }
+
+            // iOS
+            else if (/iPad|iPhone|iPod/.test(userAgent)) {
+                window.location.href = appStore;
+            }
+
+            // fallback (كمبيوتر / أجهزة غير معروفة)
+            else {
+                window.location.href = googlePlay;
+            }
+        }
+    </script>
+</head>
+<body onload="redirectUser()">
+    <p>Redirecting...</p>
+</body>
+</html>
